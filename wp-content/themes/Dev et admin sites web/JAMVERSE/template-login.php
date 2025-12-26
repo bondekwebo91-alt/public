@@ -60,7 +60,7 @@ get_header();
                 </form>
 
                 <p class="register-link">
-                    Je n'ai pas de compte ? <a href="<?php echo esc_url(home_url('/register')); ?>" class="register-link-text">Je m'inscris</a>
+                    Je n'ai pas de compte ? <a href="<?php echo esc_url(home_url('/signup')); ?>" class="register-link-text">Je m'inscris</a>
                 </p>
 
             <?php } ?>

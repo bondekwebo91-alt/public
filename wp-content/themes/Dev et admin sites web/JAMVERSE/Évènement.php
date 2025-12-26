@@ -3,6 +3,8 @@
 Template Name: Évènements Jamverse
 */
 get_header();
+
+jamverse_require_login();
 ?>
 
 <main class="evenements-content">

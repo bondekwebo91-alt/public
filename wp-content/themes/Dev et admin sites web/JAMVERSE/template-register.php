@@ -6,7 +6,7 @@
 // Charger la CSS spécifique à la page d'inscription
 wp_enqueue_style(
     'register-page-style',
-    get_template_directory_uri() . 'style.css',
+    get_template_directory_uri() . '/style.css',
     array(),
     '1.0.0'
 );
@@ -19,13 +19,14 @@ get_header();
         <div class="register-form-wrapper">
             <!-- Logo Jamverse centré -->
             <div class="register-logo-container">
-                <img src="<?php echo get_template_directory_uri(); ?>/Images/logofinal.png"
+                <img src="<?php echo get_template_directory_uri(); ?>/Images/LOGO JAMVERSE.png"
                      alt="Jamverse Logo"
                      class="register-main-logo">
             </div>
 
             <?php
             if (isset($_GET['registration']) && $_GET['registration'] == 'success') {
+                wp_redirect( home_url(). '/discover');
                 echo '<div class="register-success-message">Inscription réussie ! Vous pouvez maintenant vous connecter.</div>';
             }
             if (isset($_GET['registration']) && $_GET['registration'] == 'error') {

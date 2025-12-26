@@ -3,6 +3,9 @@
 Template Name: Concours Jamverse
 */
 get_header();
+
+jamverse_require_login();
+
 ?>
 
 <main class="concours-content">

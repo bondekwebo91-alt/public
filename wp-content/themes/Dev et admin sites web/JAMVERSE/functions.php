@@ -46,7 +46,6 @@ function handle_user_registration() {
         }
 
         $user_id = wp_create_user($username, $password, $email);
-
         if (!is_wp_error($user_id)) {
             wp_redirect(home_url('/register?registration=success'));
             exit;
@@ -524,3 +523,75 @@ function jamverse_validate_cover_file($file) {
     return $file;
 }
 add_filter('wp_handle_upload_prefilter', 'jamverse_validate_cover_file');
+/**
+ * AJAX: Send private message between users
+ */
+function jamverse_send_private_message() {
+    // Verify nonce
+    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'send_private_message_nonce')) {
+        wp_send_json_error(array('message' => 'Nonce invalide'));
+        return;
+    }
+
+    // Check if user is logged in
+    if (!is_user_logged_in()) {
+        wp_send_json_error(array('message' => 'Vous devez être connecté pour envoyer un message.'));
+        return;
+    }
+
+    $recipient_username = isset($_POST['recipient']) ? sanitize_user(wp_unslash($_POST['recipient'])) : '';
+    $message_text       = isset($_POST['message']) ? trim(wp_unslash($_POST['message'])) : '';
+
+    if (empty($recipient_username) || empty($message_text)) {
+        wp_send_json_error(array('message' => 'Destinataire ou message manquant.'));
+        return;
+    }
+
+    $recipient = get_user_by('login', $recipient_username);
+    if (!$recipient) {
+        wp_send_json_error(array('message' => 'Destinataire introuvable.'));
+        return;
+    }
+
+    $sender = wp_get_current_user();
+
+    $comment_data = array(
+        'comment_post_ID'      => 0,
+        'comment_author'       => $sender->display_name,
+        'comment_author_email' => $sender->user_email,
+        'comment_author_url'   => '',
+        'comment_content'      => sanitize_textarea_field($message_text),
+        'comment_type'         => 'private_message',
+        'comment_parent'       => 0,
+        'user_id'              => $sender->ID,
+        'comment_approved'     => 1,
+    );
+
+    $comment_id = wp_insert_comment($comment_data);
+
+    if ($comment_id) {
+        // Stocker les métadonnées sur le message privé
+        update_comment_meta($comment_id, '_pm_sender_id', $sender->ID);
+        update_comment_meta($comment_id, '_pm_sender_username', $sender->user_login);
+        update_comment_meta($comment_id, '_pm_recipient_id', $recipient->ID);
+        update_comment_meta($comment_id, '_pm_recipient_username', $recipient->user_login);
+
+        wp_send_json_success(array(
+            'message'     => 'Message envoyé avec succès.',
+            'comment_id'  => $comment_id,
+            'sender'      => $sender->user_login,
+            'recipient'   => $recipient->user_login,
+        ));
+    } else {
+        wp_send_json_error(array('message' => 'Erreur lors de l\'envoi du message.'));
+    }
+}
+add_action('wp_ajax_send_private_message', 'jamverse_send_private_message');
+
+function jamverse_require_login(){
+    if (!is_user_logged_in()):
+        // redirect vers le login
+        wp_redirect( home_url() . '/login' );
+        exit;
+    endif;
+}

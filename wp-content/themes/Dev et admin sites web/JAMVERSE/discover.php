@@ -3,6 +3,8 @@
 Template Name: Discover Jamverse
 */
 get_header();
+
+jamverse_require_login();
 ?>
 
 <main class="discover-content">
@@ -158,3 +160,4 @@ get_header();
 </main>
 
 <?php get_footer(); ?>
+

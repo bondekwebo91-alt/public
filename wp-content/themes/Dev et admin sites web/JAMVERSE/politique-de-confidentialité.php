@@ -12,7 +12,7 @@ get_header();
 
         <div class="politique-intro">
             <p>
-                La présente Politique de Confidentialité décrit la manière dont Jamverse collecte, utilise et protège vos données personnelles lorsque vous utilisez notre plateforme. Cette politique s'applique à toutes les fonctionnalités du site, y compris la création de profil, la publication de contenu et l'envoi de messages.
+             La présente Politique de Confidentialité décrit la manière dont Jamverse collecte, utilise et protège vos données personnelles lorsque vous utilisez notre plateforme. Cette politique s'applique à toutes les fonctionnalités du site, y compris la création de profil, la publication de contenu et l'envoi de messages.
             </p>
         </div>
 
