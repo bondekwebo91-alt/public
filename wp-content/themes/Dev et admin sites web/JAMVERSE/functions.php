@@ -46,8 +46,14 @@ function handle_user_registration() {
         }
 
         $user_id = wp_create_user($username, $password, $email);
+
         if (!is_wp_error($user_id)) {
-            wp_redirect(home_url('/register?registration=success'));
+            // Connexion automatique du nouvel utilisateur
+            wp_set_current_user($user_id);
+            wp_set_auth_cookie($user_id);
+            
+            // Redirection vers la page d'accueil
+            wp_redirect(home_url('acceuil'));
             exit;
         } else {
             wp_redirect(home_url('/register?registration=error'));

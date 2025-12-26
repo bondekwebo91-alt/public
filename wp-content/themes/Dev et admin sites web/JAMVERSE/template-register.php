@@ -12,6 +12,7 @@ wp_enqueue_style(
 );
 
 get_header();
+handle_user_registration();
 ?>
 
 <main class="register-page-content">
@@ -25,10 +26,6 @@ get_header();
             </div>
 
             <?php
-            if (isset($_GET['registration']) && $_GET['registration'] == 'success') {
-                wp_redirect( home_url(). '/discover');
-                echo '<div class="register-success-message">Inscription réussie ! Vous pouvez maintenant vous connecter.</div>';
-            }
             if (isset($_GET['registration']) && $_GET['registration'] == 'error') {
                 echo '<div class="register-error-message">Inscription échouée. Veuillez réessayer.</div>';
             }
@@ -101,3 +98,5 @@ get_header();
 
 <?php
 get_footer();
+?>
+
