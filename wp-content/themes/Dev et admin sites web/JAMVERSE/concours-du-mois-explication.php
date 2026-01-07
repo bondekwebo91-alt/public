@@ -4,7 +4,10 @@ Template Name: Cover Challenge Jamverse
 */
 get_header();
 
-// Traitement du formulaire de soumission - a vérifier 
+// Vérifier que l'utilisateur est connecté
+jamverse_require_login();
+
+// Traitement du formulaire de soumission
 $submission_success = false;
 $submission_error = '';
 
@@ -34,7 +37,7 @@ if (isset($_POST['submit_cover_challenge']) && wp_verify_nonce($_POST['cover_cha
                 $post_data = array(
                     'post_title'    => $title,
                     'post_content'  => $description,
-                    'post_status'   => 'pending', // En attente de modération
+                    'post_status'   => 'publish', // Publier directement pour apparaître dans la liste
                     'post_type'     => 'jamverse_post',
                     'post_author'   => get_current_user_id(),
                 );
@@ -77,9 +80,14 @@ if (isset($_POST['submit_cover_challenge']) && wp_verify_nonce($_POST['cover_cha
 // Récupérer les participants (publications du Cover Challenge)
 $participants = get_posts(array(
     'post_type' => 'jamverse_post',
-    'meta_key' => '_cover_challenge',
-    'meta_value' => true,
-    'posts_per_page' => 10,
+    'meta_query' => array(
+        array(
+            'key' => '_cover_challenge',
+            'value' => true,
+            'compare' => '='
+        )
+    ),
+    'posts_per_page' => -1, // Récupérer tous les participants
     'post_status' => 'publish',
     'orderby' => 'date',
     'order' => 'DESC'
@@ -207,22 +215,16 @@ $participants_count = count($participants);
                 ?>
                 <div class="participant-avatar-wrapper">
                     <img src="<?php echo esc_url($participant_photo); ?>" alt="<?php echo esc_attr($author_username); ?>" class="participant-avatar">
+                    <span class="participant-name"><?php echo esc_html($author_username); ?></span>
                 </div>
                 <?php endforeach; ?>
             <?php else : ?>
-                <!-- Participants par défaut si aucun participant -->
-                <div class="participant-avatar-wrapper">
-                    <img src="<?php echo get_template_directory_uri(); ?>/Images/photodeprofilbenja.jpeg" alt="Participant 1" class="participant-avatar">
-                </div>
-                <div class="participant-avatar-wrapper">
-                    <img src="<?php echo get_template_directory_uri(); ?>/Images/photodeprofiljona.jpeg" alt="Participant 2" class="participant-avatar">
-                </div>
-                <div class="participant-avatar-wrapper">
-                    <img src="<?php echo get_template_directory_uri(); ?>/Images/photodeprofillea.jpeg" alt="Participant 3" class="participant-avatar">
-                </div>
+                <p class="no-participants">Aucun participant pour le moment. Soyez le premier à participer !</p>
             <?php endif; ?>
         </div>
-        <button class="voir-plus-button">VOIR PLUS</button>
+        <?php if ($participants_count > 10) : ?>
+            <button class="voir-plus-button">VOIR PLUS</button>
+        <?php endif; ?>
     </div>
 </main>
 
@@ -254,3 +256,4 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <?php get_footer(); ?>
+

@@ -4,9 +4,9 @@ Template Name: Discover Jamverse
 */
 get_header();
 
+// Vérifier que l'utilisateur est connecté
 jamverse_require_login();
 ?>
-    <!-- discover -->
 
 <main class="discover-content">
     <h1 class="discover-title">Discover</h1>

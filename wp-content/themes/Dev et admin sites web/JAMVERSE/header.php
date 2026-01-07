@@ -25,7 +25,7 @@
     <div class="header-container">
 
         <!-- LOGO -->
-        <img src="<?php echo get_template_directory_uri(); ?>/Images/LOGO JAMVERSE.PNG" 
+        <img src="<?php echo get_template_directory_uri(); ?>/Images/LOGO JAMVERSE.png" 
              alt="Jamverse Logo" 
              class="logo-img">
 

@@ -4,7 +4,8 @@ Template Name: Discover Detail Jamverse
 */
 get_header();
 
-// details
+// Vérifier que l'utilisateur est connecté
+jamverse_require_login();
 
 // Récupérer l'ID de la publication depuis l'URL
 $post_id = isset($_GET['post_id']) ? intval($_GET['post_id']) : 0;

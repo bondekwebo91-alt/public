@@ -1,10 +1,12 @@
 <?php
 /*
-Template Name: En savoirs plus Latina Jamverse
+Template Name: Invasion Latina Jamverse
 */
 get_header();
+
+// Vérifier que l'utilisateur est connecté
+jamverse_require_login();
 ?>
-    <!-- event -->
 
 <main class="evenement2-content">
     <!-- Image de l'évènement -->
@@ -52,10 +54,9 @@ get_header();
         </div>
 
         <!-- Bouton PARTICIPER -->
-        <a href="https://xceed.me/fr/brussels/event/invasion-latina-winter-edition-sat-06-dec-mirano-brussels/208833
-" target="_blank" rel="noopener noreferrer" class="participate-button">PARTICIPER</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="participate-button">PARTICIPER</a>
     </div>
 </main>
 
-https://xceed.me/fr/brussels/event/invasion-latina-winter-edition-sat-06-dec-mirano-brussels/208833
 <?php get_footer(); ?>
+
