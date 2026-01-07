@@ -4,6 +4,7 @@ Template Name: En savoir plus sJamverse
 */
 get_header();
 ?>
+    <!-- event -->
 
 <main class="evenement2-content">
     <!-- Image de l'évènement -->

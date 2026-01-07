@@ -3,7 +3,11 @@
 Template Name: Concours Jamverse
 */
 get_header();
+
+jamverse_require_login();
+
 ?>
+    <!-- ok -->
 
 <main class="concours-content">
     <h1 class="concours-title">Concours (mensuel)</h1>

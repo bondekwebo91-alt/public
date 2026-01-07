@@ -3286,182 +3286,573 @@ body::before {
    STYLES POUR LA PAGE CONCOURS DU MOIS
    ============================================ */
 
-/* Contenu principal Concours du mois */
+/* Concours du mois - Styles avec système de vote et entonnoir */
+
+/* Concours du mois - Styles avec système de vote et entonnoir */
+
 .concours-mois-content {
-    position: relative;
-    z-index: 1;
-    padding: 3rem 2rem 4rem;
     max-width: 1200px;
     margin: 0 auto;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-    align-items: center;
+    padding: 40px 20px;
 }
 
-/* Titre Concours du mois */
 .concours-mois-title {
-    font-family: 'Lora', serif;
-    font-size: 4rem;
-    color: #F26419; /* Orange spécifié */
-    text-align: center;
+    font-size: 42px;
     font-weight: 700;
-    letter-spacing: 2px;
-    margin: 0;
+    color: #d4a574;
+    text-align: center;
+    margin-bottom: 40px;
 }
 
 /* Carte du concours */
 .concours-mois-card {
-    background-color: rgba(98, 28, 20, 0.7); /* Fond sombre */
-    border: 1px solid rgba(255, 111, 8, 0.5); /* Contour orange #FF6F08 transparence 50% */
-    border-radius: 25px;
-    padding: 2rem;
+    display: block;
+    background-color: rgba(42, 31, 21, 0.6);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 40px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.concours-mois-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Section Ma Participation */
+.my-participation-card {
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.2), rgba(212, 165, 116, 0.1));
+    border: 2px solid #d4a574;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.my-participation-title {
+    font-size: 24px;
+    color: #d4a574;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.my-participation-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.my-participation-stats .stat-item {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(42, 31, 21, 0.6);
+    border-radius: 12px;
+}
+
+.my-participation-stats .stat-label {
+    display: block;
+    font-size: 14px;
+    color: #d4a574;
+    margin-bottom: 8px;
+}
+
+.my-participation-stats .stat-value {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Message de confirmation de vote */
+.vote-confirmation-message {
+    background-color: rgba(76, 175, 80, 0.2);
+    border: 2px solid #4CAF50;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #4CAF50;
+}
+
+/* Toggle Vue */
+.view-toggle {
     display: flex;
-    align-items: center;
-    gap: 2rem;
-    width: 100%;
-    max-width: 900px;
-    backdrop-filter: blur(5px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
 }
 
-/* Wrapper pour l'image - Dimensions fixes */
-.concours-mois-image-wrapper {
-    width: 150px;
-    height: 150px; /* Dimensions fixes pour éviter le déplacement */
-    flex-shrink: 0;
-    border-radius: 15px;
-    overflow: hidden;
-    position: relative;
-    background-color: rgba(0, 0, 0, 0.2);
+.toggle-btn {
+    padding: 12px 24px;
+    background-color: rgba(42, 31, 21, 0.6);
+    border: 2px solid #d4a574;
+    border-radius: 8px;
+    color: #d4a574;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-/* Image du concours */
-.concours-mois-image {
-    width: 100%;
-    height: 100%;
-    border-radius: 15px;
-    object-fit: cover;
+.toggle-btn:hover {
+    background-color: rgba(212, 165, 116, 0.2);
+}
+
+.toggle-btn.active {
+    background-color: #d4a574;
+    color: #3a2a1f;
+}
+
+/* Participants View */
+.participants-view {
+    display: none;
+}
+
+.participants-view.active {
     display: block;
 }
 
-/* Nom du concours */
-.concours-mois-name {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.8rem;
-    color: white;
-    font-weight: 600;
-    flex: 1;
+.participants-section-title {
+    font-size: 28px;
+    color: #d4a574;
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-/* Bouton EN COURS */
-.concours-status-btn-en-cours {
-    background-color: #F08592; /* Rose clair spécifié */
-    border: none;
-    border-radius: 20px;
-    padding: 0.8rem 1.5rem;
-    color: white;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-transform: uppercase;
+/* Grille des participants - Style image 2 */
+.participants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.participant-card-new {
+    background-color: rgba(42, 31, 21, 0.8);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+.participant-card-new:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.participant-card-new.my-participation {
+    border: 2px solid #4A90E2;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.15), rgba(42, 31, 21, 0.8));
+}
+
+.participant-avatar-wrapper-new {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #d4a574;
+}
+
+.participant-avatar-new {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.participant-title-new {
+    font-size: 16px;
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-weight: 500;
+    min-height: 40px;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+}
+
+.participant-votes-new {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 5px;
+}
+
+.votes-label-new {
+    font-size: 14px;
+    color: #e0d5c7;
+}
+
+.votes-count-new {
+    font-size: 24px;
+    font-weight: 700;
+    color: #d4a574;
+}
+
+.participant-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.listen-btn {
+    flex: 1;
+    padding: 12px 20px;
+    background-color: #ffb6c1;
+    color: #3a2a1f;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    flex-shrink: 0;
-    box-shadow: 0 2px 10px rgba(240, 133, 146, 0.3);
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
 }
 
-.concours-status-btn-en-cours:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 15px rgba(240, 133, 146, 0.5);
+.listen-btn:hover:not(:disabled) {
+    background-color: #ff9fb0;
+    transform: translateY(-2px);
 }
 
-.concours-status-btn-en-cours:active {
-    transform: scale(1.15);
+.listen-btn:disabled {
+    background-color: #666;
+    color: #999;
+    cursor: not-allowed;
 }
 
-.concours-status-btn-en-cours svg {
-    width: 16px;
-    height: 16px;
-    stroke-width: 2;
+.vote-btn-new {
+    flex: 1;
+    padding: 12px 20px;
+    background-color: #d4a574;
+    color: #3a2a1f;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-/* Responsive pour Concours du mois */
-@media (max-width: 1024px) {
-    .concours-mois-title {
-        font-size: 3.5rem;
-    }
-    
-    .concours-mois-card {
-        gap: 1.5rem;
-    }
-    
-    .concours-mois-image-wrapper {
-        width: 120px;
-        height: 120px; /* Dimensions fixes maintenues */
-    }
+.vote-btn-new:hover:not(.disabled):not(.voted) {
+    background-color: #c8965f;
+    transform: translateY(-2px);
 }
 
+.vote-btn-new.voted {
+    background-color: #4CAF50;
+    color: white;
+    cursor: default;
+}
+
+.vote-btn-new.disabled {
+    background-color: #666;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Vue Entonnoir / Classement - Style image 3 */
+.funnel-view {
+    padding: 20px 0;
+}
+
+.funnel-main-title {
+    font-size: 32px;
+    color: #d4a574;
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.ranking-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: rgba(42, 31, 21, 0.9);
+    border: 2px solid #d4a574;
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ranking-background-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse 400px 300px at 80% 70%, rgba(212, 165, 116, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse 300px 200px at 20% 30%, rgba(139, 69, 19, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ranking-list {
+    position: relative;
+    z-index: 1;
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(212, 165, 116, 0.2);
+}
+
+.ranking-item:last-child {
+    border-bottom: none;
+}
+
+.ranking-position {
+    font-size: 48px;
+    font-weight: 700;
+    color: #ffffff;
+    min-width: 60px;
+    text-align: center;
+}
+
+.ranking-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid #d4a574;
+}
+
+.ranking-username {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.ranking-votes {
+    font-size: 48px;
+    font-weight: 700;
+    color: #ffffff;
+    min-width: 80px;
+    text-align: right;
+}
+
+.no-participants-ranking {
+    text-align: center;
+    padding: 40px;
+    color: #e0d5c7;
+    font-size: 18px;
+}
+
+.funnel-section {
+    margin-bottom: 40px;
+}
+
+.funnel-title {
+    font-size: 24px;
+    color: #d4a574;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Section Gagnant */
+.winner-section {
+    margin-bottom: 50px;
+}
+
+.winner-card {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(212, 165, 116, 0.2));
+    border: 3px solid #FFD700;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.crown-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.winner-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #FFD700;
+    margin: 0 auto 20px;
+    display: block;
+    object-fit: cover;
+}
+
+.winner-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFD700;
+    margin-bottom: 10px;
+}
+
+.winner-title {
+    font-size: 16px;
+    color: #d4a574;
+    margin-bottom: 20px;
+}
+
+.winner-votes {
+    font-size: 32px;
+    font-weight: 700;
+    color: #FFD700;
+}
+
+/* Top 3 */
+.top-3-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.top-3-card {
+    background-color: rgba(42, 31, 21, 0.6);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+}
+
+.medal-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.top-3-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #d4a574;
+    margin: 0 auto 15px;
+    display: block;
+    object-fit: cover;
+}
+
+.top-3-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.top-3-votes {
+    font-size: 20px;
+    font-weight: 700;
+    color: #d4a574;
+}
+
+/* Top 5 */
+.top-5-list {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.top-5-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: rgba(42, 31, 21, 0.6);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.top-5-item .position {
+    font-weight: 700;
+    color: #d4a574;
+    font-size: 18px;
+    min-width: 50px;
+}
+
+.top-5-item .name {
+    flex: 1;
+    color: #ffffff;
+    font-size: 16px;
+    margin-left: 20px;
+}
+
+.top-5-item .votes {
+    color: #d4a574;
+    font-weight: 600;
+}
+
+/* Top 10 */
+.top-10-list {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.top-10-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: rgba(42, 31, 21, 0.4);
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.top-10-item .position {
+    font-weight: 600;
+    color: #d4a574;
+    font-size: 16px;
+    min-width: 40px;
+}
+
+.top-10-item .name {
+    flex: 1;
+    color: #e0d5c7;
+    font-size: 14px;
+    margin-left: 15px;
+}
+
+.top-10-item .votes {
+    color: #d4a574;
+    font-size: 14px;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-    .concours-mois-content {
-        padding: 2rem 1.5rem 3rem;
-        gap: 2rem;
+    .top-3-grid {
+        grid-template-columns: 1fr;
     }
     
-    .concours-mois-title {
-        font-size: 2.5rem;
+    .participants-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     }
     
-    .concours-mois-card {
-        flex-direction: column;
-        align-items: center;
-        padding: 1.5rem;
-        gap: 1.5rem;
-    }
-    
-    .concours-mois-image-wrapper {
-        width: 200px;
-        height: 200px; /* Dimensions fixes maintenues */
-    }
-    
-    .concours-mois-name {
-        font-size: 1.5rem;
-        text-align: center;
-    }
-    
-    .concours-status-btn-en-cours {
-        padding: 0.7rem 1.3rem;
-        font-size: 0.85rem;
+    .my-participation-stats {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 480px) {
     .concours-mois-title {
-        font-size: 2rem;
+        font-size: 32px;
     }
     
-    .concours-mois-card {
-        padding: 1.2rem;
+    .participants-grid {
+        grid-template-columns: 1fr;
     }
     
-    .concours-mois-image-wrapper {
-        width: 150px;
-        height: 150px; /* Dimensions fixes maintenues */
-    }
-    
-    .concours-mois-name {
-        font-size: 1.3rem;
-    }
-    
-    .concours-status-btn-en-cours {
-        padding: 0.6rem 1.2rem;
-        font-size: 0.8rem;
+    .my-participation-stats {
+        grid-template-columns: 1fr;
     }
 }
+
 
 /* Section header profil */
 .profil-header-section {
@@ -4066,13 +4457,11 @@ body::before {
 
 .register-page-content {
     min-height: 100vh;
-    background: #3a2a1f;
-    background-image:
-        radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
     background-size: 40px 40px;
     padding: 0;
     margin: 0;
     color: #e0d5c7;
+    backdrop-filter: blur(1px);
 }
 
 .register-container {
@@ -4180,6 +4569,7 @@ body::before {
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
     box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    margin: auto;
 }
 
 .register-submit-btn:hover {

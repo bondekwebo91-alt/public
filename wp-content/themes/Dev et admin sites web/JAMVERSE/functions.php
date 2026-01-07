@@ -15,17 +15,27 @@ add_action('after_setup_theme', 'theme_setup');
  * Enqueue styles and scripts
  */
 function theme_scripts() {
-    wp_enqueue_style('theme-style', get_template_directory_uri() . 'main.css', array(), '1.0.0');
+    wp_enqueue_style('theme-style', get_template_directory_uri() . '/assets/css/main.css', array(), '1.0.0');
     wp_enqueue_script('theme-script', get_template_directory_uri() . '/assets/js/main.js', array(), '1.0.0', true);
-
-     // Enqueue login CSS if on login page
+    
+    // Enqueue login CSS if on login page
     if (is_page_template('template-login.php')) {
-        wp_enqueue_style('login-style', get_template_directory_uri() . 'styles.css', array(), '1.0.0');
+        wp_enqueue_style('login-style', get_template_directory_uri() . '/assets/css/login.css', array(), '1.0.0');
     }
     
     // Enqueue mon profil CSS if on mon profil page
     if (is_page_template('template-mon-profil.php')) {
-        wp_enqueue_style('mon-profil-style', get_template_directory_uri() . 'style.css', array(), '1.0.0');
+        wp_enqueue_style('mon-profil-style', get_template_directory_uri() . '/assets/css/mon-profil.css', array(), '1.0.0');
+    }
+    
+    // Enqueue politique CSS if on politique page
+    if (is_page_template('template-politique-confidentialite.php')) {
+        wp_enqueue_style('politique-style', get_template_directory_uri() . '/assets/css/politique.css', array(), '1.0.0');
+    }
+    
+    // Enqueue concours mois CSS if on concours mois page
+    if (is_page_template('template-concours-mois.php')) {
+        wp_enqueue_style('concours-mois-style', get_template_directory_uri() . '/assets/css/concours-mois.css', array(), '1.0.0');
     }
 }
 add_action('wp_enqueue_scripts', 'theme_scripts');
@@ -48,7 +58,12 @@ function handle_user_registration() {
         $user_id = wp_create_user($username, $password, $email);
 
         if (!is_wp_error($user_id)) {
-            wp_redirect(home_url('/register?registration=success'));
+            // Connexion automatique du nouvel utilisateur
+            wp_set_current_user($user_id);
+            wp_set_auth_cookie($user_id);
+            
+            // Redirection vers la page d'accueil
+            wp_redirect(home_url('/'));
             exit;
         } else {
             wp_redirect(home_url('/register?registration=error'));
@@ -81,10 +96,13 @@ function handle_user_login() {
         $user = wp_signon($creds, false);
 
         if (!is_wp_error($user)) {
-            wp_redirect(home_url());
+            // Rediriger vers la page d'origine si spécifiée, sinon vers la page d'accueil
+            $redirect_to = isset($_GET['redirect_to']) ? urldecode($_GET['redirect_to']) : (isset($_POST['redirect_to']) ? urldecode($_POST['redirect_to']) : home_url());
+            wp_redirect($redirect_to);
             exit;
         } else {
-            wp_redirect(home_url('/login?login=failed'));
+            $redirect_to = isset($_GET['redirect_to']) ? '&redirect_to=' . urlencode($_GET['redirect_to']) : '';
+            wp_redirect(home_url('/login?login=failed' . $redirect_to));
             exit;
         }
     }
@@ -96,7 +114,11 @@ add_action('template_redirect', 'handle_user_login');
  */
 function redirect_after_login($redirect_to, $request, $user) {
     if (!is_wp_error($user)) {
-        return home_url();
+        // Si un redirect_to est spécifié dans la requête, l'utiliser
+        if (isset($_REQUEST['redirect_to']) && !empty($_REQUEST['redirect_to'])) {
+            return urldecode($_REQUEST['redirect_to']);
+        }
+        return $redirect_to ? $redirect_to : home_url();
     }
     return $redirect_to;
 }
@@ -524,3 +546,222 @@ function jamverse_validate_cover_file($file) {
     return $file;
 }
 add_filter('wp_handle_upload_prefilter', 'jamverse_validate_cover_file');
+
+/**
+ * AJAX: Send private message between users
+ */
+function jamverse_send_private_message() {
+    // Verify nonce
+    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'send_private_message_nonce')) {
+        wp_send_json_error(array('message' => 'Nonce invalide'));
+        return;
+    }
+
+    // Check if user is logged in
+    if (!is_user_logged_in()) {
+        wp_send_json_error(array('message' => 'Vous devez être connecté pour envoyer un message.'));
+        return;
+    }
+
+    $recipient_username = isset($_POST['recipient']) ? sanitize_user(wp_unslash($_POST['recipient'])) : '';
+    $message_text       = isset($_POST['message']) ? trim(wp_unslash($_POST['message'])) : '';
+
+    if (empty($recipient_username) || empty($message_text)) {
+        wp_send_json_error(array('message' => 'Destinataire ou message manquant.'));
+        return;
+    }
+
+    $recipient = get_user_by('login', $recipient_username);
+    if (!$recipient) {
+        wp_send_json_error(array('message' => 'Destinataire introuvable.'));
+        return;
+    }
+
+    $sender = wp_get_current_user();
+
+    $comment_data = array(
+        'comment_post_ID'      => 0,
+        'comment_author'       => $sender->display_name,
+        'comment_author_email' => $sender->user_email,
+        'comment_author_url'   => '',
+        'comment_content'      => sanitize_textarea_field($message_text),
+        'comment_type'         => 'private_message',
+        'comment_parent'       => 0,
+        'user_id'              => $sender->ID,
+        'comment_approved'     => 1,
+    );
+
+    $comment_id = wp_insert_comment($comment_data);
+
+    if ($comment_id) {
+        // Stocker les métadonnées sur le message privé
+        update_comment_meta($comment_id, '_pm_sender_id', $sender->ID);
+        update_comment_meta($comment_id, '_pm_sender_username', $sender->user_login);
+        update_comment_meta($comment_id, '_pm_recipient_id', $recipient->ID);
+        update_comment_meta($comment_id, '_pm_recipient_username', $recipient->user_login);
+
+        wp_send_json_success(array(
+            'message'     => 'Message envoyé avec succès.',
+            'comment_id'  => $comment_id,
+            'sender'      => $sender->user_login,
+            'recipient'   => $recipient->user_login,
+        ));
+    } else {
+        wp_send_json_error(array('message' => 'Erreur lors de l\'envoi du message.'));
+    }
+}
+add_action('wp_ajax_send_private_message', 'jamverse_send_private_message');
+
+/**
+ * AJAX: Vote for a contest participant
+ */
+function jamverse_vote_participant() {
+    // Verify nonce
+    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'vote_participant_nonce')) {
+        wp_send_json_error(array('message' => 'Nonce invalide'));
+        return;
+    }
+
+    // Check if user is logged in
+    if (!is_user_logged_in()) {
+        wp_send_json_error(array('message' => 'Vous devez être connecté pour voter'));
+        return;
+    }
+
+    $participant_id = isset($_POST['participant_id']) ? intval($_POST['participant_id']) : 0;
+    if (!$participant_id) {
+        wp_send_json_error(array('message' => 'ID de participant invalide'));
+        return;
+    }
+
+    $user_id = get_current_user_id();
+    
+    // Vérifier si l'utilisateur a déjà voté
+    $user_vote = get_user_meta($user_id, '_cover_challenge_vote', true);
+    if ($user_vote) {
+        wp_send_json_error(array('message' => 'Vous avez déjà voté pour un participant'));
+        return;
+    }
+
+    // Vérifier que le participant existe et fait partie du Cover Challenge
+    $participant = get_post($participant_id);
+    if (!$participant || $participant->post_type !== 'jamverse_post') {
+        wp_send_json_error(array('message' => 'Participant introuvable'));
+        return;
+    }
+
+    $is_cover_challenge = get_post_meta($participant_id, '_cover_challenge', true);
+    if (!$is_cover_challenge) {
+        wp_send_json_error(array('message' => 'Ce participant ne fait pas partie du concours'));
+        return;
+    }
+
+    // Enregistrer le vote
+    $current_votes = get_post_meta($participant_id, '_cover_challenge_votes', true);
+    $current_votes = $current_votes ? intval($current_votes) : 0;
+    $new_votes = $current_votes + 1;
+    
+    update_post_meta($participant_id, '_cover_challenge_votes', $new_votes);
+    update_user_meta($user_id, '_cover_challenge_vote', $participant_id);
+
+    wp_send_json_success(array(
+        'message' => 'Vote enregistré avec succès',
+        'votes' => $new_votes,
+        'participant_id' => $participant_id
+    ));
+}
+add_action('wp_ajax_vote_participant', 'jamverse_vote_participant');
+
+/**
+ * AJAX: Get contest participants with votes
+ */
+function jamverse_get_contest_participants() {
+    $participants = get_posts(array(
+        'post_type' => 'jamverse_post',
+        'meta_query' => array(
+            array(
+                'key' => '_cover_challenge',
+                'value' => true,
+                'compare' => '='
+            )
+        ),
+        'posts_per_page' => -1,
+        'post_status' => 'publish',
+        'orderby' => 'meta_value_num',
+        'meta_key' => '_cover_challenge_votes',
+        'order' => 'DESC'
+    ));
+
+    $participants_data = array();
+    $current_user_id = is_user_logged_in() ? get_current_user_id() : 0;
+    $user_vote = $current_user_id ? get_user_meta($current_user_id, '_cover_challenge_vote', true) : false;
+
+    foreach ($participants as $participant) {
+        $author = get_userdata($participant->post_author);
+        $author_username = $author ? $author->user_login : '';
+        
+        // Déterminer la photo de profil
+        $participant_photo = get_template_directory_uri() . "/Images/photodeprofiljona.jpeg";
+        if ($author_username === 'lea_dupont') {
+            $participant_photo = get_template_directory_uri() . "/Images/photodeprofillea.jpeg";
+        } elseif ($author_username === 'benjavdck') {
+            $participant_photo = get_template_directory_uri() . "/Images/photodeprofilbenja.jpeg";
+        }
+
+        $votes = get_post_meta($participant->ID, '_cover_challenge_votes', true);
+        $votes = $votes ? intval($votes) : 0;
+
+        $participants_data[] = array(
+            'id' => $participant->ID,
+            'title' => $participant->post_title,
+            'author' => $author_username,
+            'author_id' => $participant->post_author,
+            'photo' => $participant_photo,
+            'votes' => $votes,
+            'is_current_user' => ($current_user_id && $participant->post_author == $current_user_id)
+        );
+    }
+
+    // Trier par votes décroissants
+    usort($participants_data, function($a, $b) {
+        return $b['votes'] - $a['votes'];
+    });
+
+    wp_send_json_success(array(
+        'participants' => $participants_data,
+        'user_has_voted' => $user_vote ? true : false,
+        'user_voted_for' => $user_vote ? intval($user_vote) : null
+    ));
+}
+add_action('wp_ajax_get_contest_participants', 'jamverse_get_contest_participants');
+add_action('wp_ajax_nopriv_get_contest_participants', 'jamverse_get_contest_participants');
+
+/**
+ * Require user login for protected pages
+ * Redirects to login page if user is not logged in
+ */
+function jamverse_require_login() {
+    if (!is_user_logged_in()) {
+        // Chercher la page de login
+        $login_page = get_page_by_path('login');
+        if (!$login_page) {
+            $pages = get_pages(array(
+                'post_status' => 'publish'
+            ));
+            foreach ($pages as $page) {
+                if (stripos($page->post_title, 'login') !== false || 
+                    stripos($page->post_title, 'connexion') !== false) {
+                    $login_page = $page;
+                    break;
+                }
+            }
+        }
+        
+        $login_url = $login_page ? get_permalink($login_page->ID) : wp_login_url();
+        $current_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+        
+        // Rediriger vers la page de login avec le paramètre redirect
+        wp_redirect(add_query_arg('redirect_to', urlencode($current_url), $login_url));
+        exit;
+    }
+}

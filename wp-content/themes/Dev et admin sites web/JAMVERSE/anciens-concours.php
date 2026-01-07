@@ -4,6 +4,7 @@ Template Name: Anciens Concours Jamverse
 */
 get_header();
 ?>
+    <!-- Concours -->
 
 <main class="anciens-concours-content">
     <h1 class="anciens-concours-title">Anciens concours</h1>

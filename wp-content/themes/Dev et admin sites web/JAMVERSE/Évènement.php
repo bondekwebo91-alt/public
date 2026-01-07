@@ -3,7 +3,12 @@
 Template Name: Évènements Jamverse
 */
 get_header();
+
+jamverse_require_login();
 ?>
+
+    <!-- event -->
+
 
 <main class="evenements-content">
     <h1 class="evenements-title">Évènements</h1>
