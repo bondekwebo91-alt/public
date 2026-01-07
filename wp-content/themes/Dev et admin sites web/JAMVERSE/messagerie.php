@@ -6,6 +6,7 @@ get_header();
 
 jamverse_require_login();
 ?>
+    <!-- message -->
 
 <main class="messagerie-content">
     <h1 class="messagerie-title">Messagerie</h1>

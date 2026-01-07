@@ -2,7 +2,7 @@
 /**
  * Theme Functions - Jamverse
  */
-
+//
 /**
  * Theme setup
  */

@@ -5,6 +5,9 @@ Template Name: Politique de Confidentialité Jamverse
 get_header();
 ?>
 
+    <!-- confidentialité -->
+
+
 <main class="politique-content">
     <div class="politique-container">
         <h1 class="politique-title">Politique de Confidentialité</h1>

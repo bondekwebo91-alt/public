@@ -4,7 +4,7 @@ Template Name: Cover Challenge Jamverse
 */
 get_header();
 
-// Traitement du formulaire de soumission
+// Traitement du formulaire de soumission - a vérifier 
 $submission_success = false;
 $submission_error = '';
 

@@ -4,6 +4,7 @@ Template Name: Discussion privée Jamverse
 */
 get_header();
 
+// discussion privée
 $username = isset($_GET['user']) ? sanitize_text_field($_GET['user']) : 'jovannah007';
 
 if (!$username) {

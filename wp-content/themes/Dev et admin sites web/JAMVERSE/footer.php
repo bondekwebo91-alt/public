@@ -1,4 +1,5 @@
     </main>
+    <!-- footer -->
 
     <footer class="footer">
     <div class="footer-container">

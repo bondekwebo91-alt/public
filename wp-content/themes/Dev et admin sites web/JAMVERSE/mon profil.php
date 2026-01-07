@@ -5,7 +5,7 @@ Template Name: Mon Profil Jamverse
 get_header();
 
 // Vérifier que l'utilisateur est connecté
-
+// mon profil
 
 $current_user = wp_get_current_user();
 $user_id = $current_user->ID;

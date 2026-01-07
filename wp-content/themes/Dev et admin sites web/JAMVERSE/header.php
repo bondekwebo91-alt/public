@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
+        <!-- footer -->
+
 
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">

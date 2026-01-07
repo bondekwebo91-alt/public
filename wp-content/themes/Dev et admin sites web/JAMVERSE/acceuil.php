@@ -1,7 +1,7 @@
 <?php
 get_header();
 ?>
-
+    <!-- page d'acceuil -->
 <div class="front-page-content">
     <h1>Homepage</h1>
 

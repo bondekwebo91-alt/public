@@ -4,6 +4,7 @@ Template Name: En savoirs plus Latina Jamverse
 */
 get_header();
 ?>
+    <!-- event -->
 
 <main class="evenement2-content">
     <!-- Image de l'évènement -->

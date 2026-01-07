@@ -4,6 +4,7 @@ Template Name: Utilisateur Jamverse
 */
 get_header();
 
+//utilisateur 
 $username = isset($_GET['user']) ? sanitize_text_field($_GET['user']) : '';
 
 if (!$username) {

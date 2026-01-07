@@ -4,6 +4,7 @@ Template Name: Concours du mois Jamverse
 */
 get_header();
 ?>
+    <!-- ok -->
 
 <main class="concours-mois-content">
     <h1 class="concours-mois-title">Concours du mois</h1>
